@@ -1,0 +1,10 @@
+# Campus Connect 2.0 - requirements
+# This is a static HTML/CSS/JavaScript browser project.
+# No Python packages or pip installation are required.
+#
+# Browser-side external library:
+# Chart.js is loaded by index.html from:
+# https://cdn.jsdelivr.net/npm/chart.js
+#
+# Local project asset required by index.html:
+# style.css (not included in the source files supplied for this documentation task).

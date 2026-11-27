@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102c25">
+    <title>Campus Connect | Student Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-shell">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <div class="brand-logo">C</div>
+                <div>
+                    <h2>Campus<span>Connect</span></h2>
+                    <small>YOUR CAMPUS. ONE SPACE.</small>
+                </div>
+            </div>
+            <div class="sidebar-profile">
+                <div class="avatar" id="sidebarAvatar">S</div>
+                <div>
+                    <strong id="sidebarStudentName">Student</strong>
+                    <small>Student account</small>
+                </div>
+            </div>
+            <nav class="navigation">
+                <p class="nav-heading">OVERVIEW</p>
+                <button class="nav-link active" data-page="dashboard">◫ <span>Dashboard</span></button>
+                <button class="nav-link" data-page="analytics">▥ <span>Academic Analytics</span></button>
+                <button class="nav-link" data-page="notifications">♧ <span>Notifications</span><span
+                        id="notificationBadge" class="nav-badge">0</span></button>
+                <p class="nav-heading">ACADEMICS</p>
+                <button class="nav-link" data-page="attendance">◷ <span>Attendance</span></button>
+                <button class="nav-link" data-page="cgpa">◈ <span>CGPA Calculator</span></button>
+                <button class="nav-link" data-page="planner">▦ <span>Study Planner</span></button>
+                <button class="nav-link" data-page="assignments">☷ <span>Assignments</span></button>
+                <button class="nav-link" data-page="timetable">▤ <span>Timetable</span></button>
+                <button class="nav-link" data-page="resources">▧ <span>Study Materials</span></button>
+                <button class="nav-link" data-page="notes">✎ <span>Notes Workspace</span></button>
+                <button class="nav-link" data-page="flashcards">◫ <span>Flashcards</span></button>
+                <button class="nav-link" data-page="assistant">✧ <span>AI Study Assistant</span></button>
+                <p class="nav-heading">CAMPUS LIFE</p>
+                <button class="nav-link" data-page="events">♢ <span>Events</span></button>
+                <button class="nav-link" data-page="community">◎ <span>Community</span></button>
+                <button class="nav-link" data-page="lostfound">⌕ <span>Lost & Found</span></button>
+                <button class="nav-link" data-page="campusmap">⌖ <span>Campus Map</span></button>
+                <button class="nav-link" data-page="studentid">▣ <span>Digital Student ID</span></button>
+                <p class="nav-heading">CAREER & PERSONAL</p>
+                <button class="nav-link" data-page="career">↗ <span>Career Hub</span></button>
+                <button class="nav-link" data-page="pomodoro">◴ <span>Focus Timer</span></button>
+                <button class="nav-link" data-page="expenses">₹ <span>Expense Tracker</span></button>
+                <button class="nav-link" data-page="internships">⌑ <span>Internships</span></button>
+                <p class="nav-heading">ACCOUNT</p>
+                <button class="nav-link" data-page="profile">♙ <span>My Profile</span></button>
+                <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+            </nav>
+            <button class="logout-button" id="logoutButton">↪ Log out</button>
+        </aside>
+        <!-- MAIN AREA -->
+        <main class="main-area">
+            <header class="topbar">
+                <button class="menu-button" id="menuButton">☰</button>
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="currentDate"></p>
+                </div>
+                <div class="topbar-actions">
+                    <input type="search" id="globalSearch" placeholder="Search Campus Connect...">
+                    <button class="icon-button" id="notificationButton" title="Notifications">♧</button>
+                    <button class="avatar top-avatar" id="profileButton">S</button>
+                </div>
+            </header>
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span class="eyebrow">YOUR PERSONAL CAMPUS SPACE</span>
+                        <h2>Welcome back, <span id="welcomeStudentName">Student</span> 👋</h2>
+                        <p>Your academics, goals and campus life, all in one place.</p>
+                        <button class="primary-button" data-go="planner">Plan my day →</button>
+                    </div>
+                    <div class="welcome-decoration">CC</div>
+                </div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Your overview</h2>
+                        <p>A snapshot of your student journey.</p>
+                    </div>
+                    <button class="text-button" data-go="analytics">View analytics →</button>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-icon">◷</span>
+                        <p>Attendance</p>
+                        <h3 id="attendanceStat">0%</h3>
+                        <small>Overall attendance</small>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon">◈</span>
+                        <p>Current CGPA</p>
+                        <h3 id="cgpaStat">0.00</h3>
+                        <small>Based on entered grades</small>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon">☷</span>
+                        <p>Pending tasks</p>
+                        <h3 id="assignmentStat">0</h3>
+                        <small>Assignments to complete</small>
+                    </article>
+                    <article class="stat-card">
+                        <span class="stat-icon">♢</span>
+                        <p>Registered events</p>
+                        <h3 id="eventStat">0</h3>
+                        <small>Campus activities</small>
+                    </article>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Academic performance</h3>
+                                <p>Your academic snapshot</p>
+                            </div><button class="text-button" data-go="analytics">Details →</button>
+                        </div>
+                        <canvas id="dashboardChart" height="190"></canvas>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Upcoming assignments</h3>
+                                <p>Stay ahead of deadlines</p>
+                            </div><button class="text-button" data-go="assignments">View all →</button>
+                        </div>
+                        <div id="dashboardAssignments" class="item-list"></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Today's focus</h3>
+                                <p>Make time for what matters</p>
+                            </div>
+                        </div>
+                        <div class="focus-summary">
+                            <div class="focus-number" id="dashboardFocusMinutes">0</div>
+                            <p>Focus minutes completed</p>
+                            <button class="secondary-button" data-go="pomodoro">Start focus session</button>
+                        </div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Campus notices</h3>
+                                <p>Latest updates</p>
+                            </div><button class="text-button" data-go="notices">All notices →</button>
+                        </div>
+                        <div id="dashboardNotices" class="item-list"></div>
+                    </article>
+                </div>
+                <div class="section-heading">
+                    <div>
+                        <h2>Quick access</h2>
+                        <p>Jump into your favourite tools.</p>
+                    </div>
+                </div>
+                <div class="quick-grid">
+                    <button data-go="assistant">✧<span>Study Assistant</span></button>
+                    <button data-go="planner">▦<span>Study Planner</span></button>
+                    <button data-go="career">↗<span>Career Hub</span></button>
+                    <button data-go="notes">✎<span>My Notes</span></button>
+                    <button data-go="expenses">₹<span>Expenses</span></button>
+                    <button data-go="studentid">▣<span>Student ID</span></button>
+                </div>
+            </section>
+            <!-- ACADEMIC ANALYTICS -->
+            <section class="page" id="analytics">
+                <div class="page-intro"><span class="eyebrow">YOUR PROGRESS, VISUALISED</span>
+                    <h2>Smart Academic Analytics</h2>
+                    <p>Understand your academic progress and plan your next move.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Attendance</p>
+                        <h3 id="analyticsAttendance">0%</h3><small>Recorded classes</small>
+                    </article>
+                    <article class="stat-card">
+                        <p>CGPA</p>
+                        <h3 id="analyticsCGPA">0.00</h3><small>Current estimate</small>
+                    </article>
+                    <article class="stat-card">
+                        <p>Completed tasks</p>
+                        <h3 id="completedTasks">0</h3><small>Assignments completed</small>
+                    </article>
+                    <article class="stat-card">
+                        <p>Focus time</p>
+                        <h3 id="analyticsFocus">0 min</h3><small>Total recorded focus</small>
+                    </article>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="panel">
+                        <h3>Attendance distribution</h3><canvas id="attendanceChart"></canvas>
+                    </article>
+                    <article class="panel">
+                        <h3>Subject grade points</h3><canvas id="gradeChart"></canvas>
+                    </article>
+                    <article class="panel wide-panel">
+                        <h3>Academic insights</h3>
+                        <div id="academicInsights" class="insight-list"></div>
+                    </article>
+                </div>
+            </section>
+            <!-- ATTENDANCE -->
+            <section class="page" id="attendance">
+                <div class="page-intro">
+                    <h2>Attendance Tracker</h2>
+                    <p>Record your classes and monitor attendance.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Overall attendance</p>
+                        <h3 id="overallAttendance">0%</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Classes attended</p>
+                        <h3 id="presentCount">0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Classes missed</p>
+                        <h3 id="absentCount">0</h3>
+                    </article>
+                </div>
+                <article class="panel">
+                    <h3>Predict your attendance</h3>
+                    <p>Estimate how attendance changes if you attend or miss upcoming classes.</p>
+                    <div class="form-grid">
+                        <label>Upcoming classes to attend<input type="number" id="predictPresent" min="0"
+                                value="0"></label>
+                        <label>Upcoming classes to miss<input type="number" id="predictAbsent" min="0"
+                                value="0"></label>
+                    </div>
+                    <button class="primary-button" id="attendancePredictButton">Predict attendance</button>
+                    <div id="attendancePrediction" class="result-box">Your prediction will appear here.</div>
+                </article>
+                <article class="panel">
+                    <h3>Add attendance record</h3>
+                    <form id="attendanceForm" class="form-grid">
+                        <label>Subject<input id="attendanceSubject" required placeholder="e.g. Mathematics"></label>
+                        <label>Status<select id="attendanceStatus">
+                                <option value="Present">Present</option>
+                                <option value="Absent">Absent</option>
+                            </select></label>
+                        <button class="primary-button" type="submit">Add record</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <h3>Attendance history</h3>
+                    <div id="attendanceList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- CGPA -->
+            <section class="page" id="cgpa">
+                <div class="page-intro">
+                    <h2>CGPA Calculator</h2>
+                    <p>Calculate your weighted grade point average.</p>
+                </div>
+                <article class="panel highlight-panel">
+                    <p>Current CGPA</p>
+                    <h2 id="cgpaResult">0.00</h2>
+                </article>
+                <article class="panel">
+                    <h3>CGPA goal predictor</h3>
+                    <div class="form-grid">
+                        <label>Target CGPA<input type="number" id="targetCGPA" min="0" max="10" step="0.01"
+                                value="9"></label>
+                        <label>Upcoming semester credits<input type="number" id="futureCredits" min="1"
+                                value="20"></label>
+                    </div>
+                    <button class="primary-button" id="cgpaPredictButton">Calculate required SGPA</button>
+                    <div class="result-box" id="cgpaPrediction">Enter your target to see the required SGPA.</div>
+                </article>
+                <article class="panel">
+                    <h3>Add subject</h3>
+                    <form id="cgpaForm" class="form-grid">
+                        <label>Subject name<input id="subjectName" required></label>
+                        <label>Credits<input id="subjectCredits" type="number" min="1" max="10" required></label>
+                        <label>Grade<select id="subjectGrade">
+                                <option>O</option>
+                                <option>A+</option>
+                                <option>A</option>
+                                <option>B+</option>
+                                <option>B</option>
+                                <option>C</option>
+                                <option>D</option>
+                                <option>F</option>
+                            </select></label>
+                        <button class="primary-button" type="submit">Add subject</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <h3>Your subjects</h3>
+                    <div id="subjectList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- STUDY PLANNER -->
+            <section class="page" id="planner">
+                <div class="page-intro">
+                    <h2>Smart Study Planner</h2>
+                    <p>Turn your goals into a realistic daily plan.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Tasks planned</p>
+                        <h3 id="plannerTotal">0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Tasks completed</p>
+                        <h3 id="plannerCompleted">0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Completion rate</p>
+                        <h3 id="plannerRate">0%</h3>
+                    </article>
+                </div>
+                <article class="panel">
+                    <h3>Add a study task</h3>
+                    <form id="plannerForm" class="form-grid">
+                        <label>Task title<input id="plannerTask" required placeholder="Revise calculus"></label>
+                        <label>Subject<input id="plannerSubject" required placeholder="Mathematics"></label>
+                        <label>Date<input id="plannerDate" type="date" required></label>
+                        <label>Duration in minutes<input id="plannerDuration" type="number" min="5" value="30"
+                                required></label>
+                        <label>Priority<select id="plannerPriority">
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select></label>
+                        <button class="primary-button" type="submit">Add to planner</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Your study plan</h3><select id="plannerFilter">
+                            <option value="all">All tasks</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div id="plannerList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- ASSIGNMENTS -->
+            <section class="page" id="assignments">
+                <div class="page-intro">
+                    <h2>Assignment Manager</h2>
+                    <p>Keep every deadline under control.</p>
+                </div>
+                <article class="panel">
+                    <h3>Add assignment</h3>
+                    <form id="assignmentForm" class="form-grid">
+                        <label>Assignment name<input id="assignmentName" required></label>
+                        <label>Subject<input id="assignmentSubject" required></label>
+                        <label>Due date<input id="assignmentDate" type="date" required></label>
+                        <label>Priority<select id="assignmentPriority">
+                                <option>High</option>
+                                <option>Medium</option>
+                                <option>Low</option>
+                            </select></label>
+                        <button class="primary-button" type="submit">Add assignment</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Assignments</h3><select id="assignmentFilter">
+                            <option value="all">All</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <button class="secondary-button" id="exportCalendarButton">Export to calendar</button>
+                    <div id="assignmentList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- TIMETABLE -->
+            <section class="page" id="timetable">
+                <div class="page-intro">
+                    <h2>Class Timetable</h2>
+                    <p>Organise your weekly schedule.</p>
+                </div>
+                <article class="panel">
+                    <h3>Add a class</h3>
+                    <form id="timetableForm" class="form-grid">
+                        <label>Subject<input id="classSubject" required></label>
+                        <label>Day<select id="classDay">
+                                <option>Monday</option>
+                                <option>Tuesday</option>
+                                <option>Wednesday</option>
+                                <option>Thursday</option>
+                                <option>Friday</option>
+                                <option>Saturday</option>
+                            </select></label>
+                        <label>Time<input id="classTime" type="time" required></label>
+                        <label>Room<input id="classRoom" required></label>
+                        <button class="primary-button" type="submit">Add class</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <h3>Weekly schedule</h3>
+                    <div id="timetableList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- AI ASSISTANT -->
+            <section class="page" id="assistant">
+                <div class="page-intro">
+                    <h2>AI Study Companion</h2>
+                    <p>Your learning helper for concepts, revision and planning.</p>
+                </div>
+                <article class="panel chat-panel">
+                    <div class="chat-header">
+                        <div class="assistant-avatar">✧</div>
+                        <div>
+                            <h3>Campus AI Assistant</h3><small>Demo assistant · Connect an AI backend for live
+                                AI</small>
+                        </div>
+                    </div>
+                    <div class="chat-suggestions">
+                        <button data-question="Explain JavaScript functions">Explain JavaScript</button>
+                        <button data-question="Help me prepare for exams">Exam preparation</button>
+                        <button data-question="How do I calculate CGPA?">CGPA help</button>
+                        <button data-question="Create a study plan">Study plan</button>
+                    </div>
+                    <div id="chatMessages" class="chat-messages">
+                        <div class="chat-message assistant">Hello! What would you like to learn today?</div>
+                    </div>
+                    <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask your study question..."
+                            required><button class="primary-button">Send</button></form>
+                </article>
+            </section>
+            <!-- NOTES -->
+            <section class="page" id="notes">
+                <div class="page-intro">
+                    <h2>Notes Workspace</h2>
+                    <p>Capture ideas, revision notes and important concepts.</p>
+                </div>
+                <article class="panel">
+                    <h3>Create a note</h3>
+                    <form id="noteForm" class="form-grid">
+                        <label>Title<input id="noteTitle" required placeholder="Chapter 1 notes"></label>
+                        <label>Subject<input id="noteSubject" placeholder="Mathematics"></label>
+                        <label class="full-field">Your notes<textarea id="noteContent" rows="6" required
+                                placeholder="Write your notes here..."></textarea></label>
+                        <button class="primary-button" type="submit">Save note</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Saved notes</h3><input id="noteSearch" placeholder="Search notes...">
+                    </div>
+                    <div id="notesList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- FLASHCARDS -->
+            <section class="page" id="flashcards">
+                <div class="page-intro">
+                    <h2>Flashcards</h2>
+                    <p>Practise concepts and track your revision progress.</p>
+                </div>
+                <article class="panel">
+                    <h3>Create a flashcard</h3>
+                    <form id="flashcardForm" class="form-grid">
+                        <label>Subject<input id="flashcardSubject" required placeholder="Mathematics"></label>
+                        <label>Front<input id="flashcardFront" required placeholder="Question or term"></label>
+                        <label class="full-field">Back<textarea id="flashcardBack" rows="4" required
+                                placeholder="Answer or explanation"></textarea></label>
+                        <button class="primary-button" type="submit">Save flashcard</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Practice deck</h3>
+                        <span id="flashcardProgress" class="muted-note"></span>
+                    </div>
+                    <div id="flashcardStudy" class="flashcard-study"></div>
+                </article>
+                <article class="panel">
+                    <h3>Saved flashcards</h3>
+                    <div id="flashcardList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- CAREER HUB -->
+            <section class="page" id="career">
+                <div class="page-intro">
+                    <h2>Student Career Hub</h2>
+                    <p>Build your profile and keep track of your career growth.</p>
+                </div>
+                <article class="panel">
+                    <h3>Career profile</h3>
+                    <form id="careerForm" class="form-grid">
+                        <label>Career goal<input id="careerGoal" placeholder="e.g. Software Developer"></label>
+                        <label>Skills<input id="careerSkills" placeholder="Python, HTML, CSS"></label>
+                        <label>Portfolio URL<input id="careerPortfolio" type="url" placeholder="https://..."></label>
+                        <label>LinkedIn URL<input id="careerLinkedin" type="url" placeholder="https://..."></label>
+                        <label class="full-field">About me<textarea id="careerAbout" rows="4"></textarea></label>
+                        <button class="primary-button" type="submit">Save career profile</button>
+                    </form>
+                </article>
+                <article class="panel">
+                    <h3>My career profile</h3>
+                    <div id="careerPreview" class="profile-preview"></div>
+                </article>
+                <article class="panel">
+                    <h3>Project portfolio</h3>
+                    <form id="projectForm" class="form-grid">
+                        <label>Project name<input id="projectName" required></label>
+                        <label>Technology<input id="projectTech" required></label>
+                        <label class="full-field">Project description<textarea id="projectDescription"
+                                rows="3"></textarea></label>
+                        <button class="primary-button" type="submit">Add project</button>
+                    </form>
+                    <div id="projectList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- DIGITAL ID -->
+            <section class="page" id="studentid">
+                <div class="page-intro">
+                    <h2>Digital Student ID</h2>
+                    <p>Your digital campus identity card.</p>
+                </div>
+                <div class="student-id-card" id="studentIdCard">
+                    <div class="id-top"><span>CAMPUS CONNECT</span><span>STUDENT ID</span></div>
+                    <div class="id-content">
+                        <div class="id-avatar" id="idAvatar">S</div>
+                        <div>
+                            <h2 id="idStudentName">Student Name</h2>
+                            <p id="idCourse">B.Tech Computer Science</p>
+                            <p id="idEmail">student@example.com</p>
+                            <p id="idSemester">Semester 1</p>
+                        </div>
+                    </div>
+                    <div class="id-bottom"><span>STUDENT PORTAL</span><span id="idNumber">CC-000001</span></div>
+                </div>
+                <button class="primary-button" id="downloadIdButton">Download ID card</button>
+                <p class="muted-note">Demo identification card only. It is not an official university ID or proof of
+                    identity.</p>
+            </section>
+            <!-- COMMUNITY -->
+            <section class="page" id="community">
+                <div class="page-intro">
+                    <h2>Campus Community</h2>
+                    <p>Share ideas, updates and student discussions.</p>
+                </div>
+                <article class="panel">
+                    <form id="postForm"><textarea id="postInput" rows="3"
+                            placeholder="Share something with your campus..." required></textarea><button
+                            class="primary-button">Publish post</button></form>
+                </article>
+                <div id="communityPosts" class="community-list"></div>
+                <article class="panel">
+                    <h3>Study group</h3>
+                    <form id="groupForm" class="form-grid"><label>Group name<input id="groupName"
+                                required></label><label>Topic<input id="groupTopic" required></label><button
+                            class="primary-button">Create group</button></form>
+                    <div id="groupsList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- EVENTS -->
+            <section class="page" id="events">
+                <div class="page-intro">
+                    <h2>Campus Events</h2>
+                    <p>Discover activities and register your interest.</p>
+                </div>
+                <article class="panel">
+                    <h3>Available events</h3>
+                    <div id="eventList" class="item-list"></div>
+                </article>
+                <article class="panel">
+                    <h3>My registrations</h3>
+                    <div id="registeredEvents" class="item-list"></div>
+                </article>
+            </section>
+            <!-- LOST AND FOUND -->
+            <section class="page" id="lostfound">
+                <div class="page-intro">
+                    <h2>Lost and Found</h2>
+                    <p>Help reunite lost belongings with their owners.</p>
+                </div>
+                <article class="panel">
+                    <h3>Post an item</h3>
+                    <form id="lostForm" class="form-grid"><label>Item name<input id="lostItem"
+                                required></label><label>Type<select id="lostType">
+                                <option>Lost</option>
+                                <option>Found</option>
+                            </select></label><label>Location<input id="lostLocation" required></label><label>Contact
+                            information<input id="lostContact" required></label><button class="primary-button">Post
+                            item</button></form>
+                </article>
+                <article class="panel">
+                    <h3>Recent items</h3>
+                    <div id="lostList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- CAMPUS MAP -->
+            <section class="page" id="campusmap">
+                <div class="page-intro">
+                    <h2>Campus Map</h2>
+                    <p>Explore campus locations. Replace demo locations with your actual campus details.</p>
+                </div>
+                <article class="panel">
+                    <div class="map-search"><input id="mapSearch" placeholder="Search campus locations..."></div>
+                    <div id="campusMapGrid" class="map-grid"></div>
+                </article>
+                <p class="muted-note">Demo location directory. Add a verified campus map or official map link for real
+                    navigation.</p>
+            </section>
+            <!-- INTERNSHIPS -->
+            <section class="page" id="internships">
+                <div class="page-intro">
+                    <h2>Internship Portal</h2>
+                    <p>Explore sample opportunities and save interesting listings.</p>
+                </div>
+                <article class="panel"><input id="internshipSearch" placeholder="Search roles, companies or skills...">
+                    <div id="internshipList" class="item-list"></div>
+                </article>
+                <article class="panel">
+                    <h3>Saved internships</h3>
+                    <div id="savedInternships" class="item-list"></div>
+                </article>
+            </section>
+            <!-- POMODORO -->
+            <section class="page" id="pomodoro">
+                <div class="page-intro">
+                    <h2>Focus Studio</h2>
+                    <p>Work in focused sessions and take meaningful breaks.</p>
+                </div>
+                <article class="panel timer-panel">
+                    <span class="eyebrow" id="timerMode">FOCUS SESSION</span>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-progress">
+                        <div id="timerProgress"></div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="primary-button" id="timerStart">Start</button>
+                        <button class="secondary-button" id="timerPause">Pause</button>
+                        <button class="secondary-button" id="timerReset">Reset</button>
+                    </div>
+                    <div class="timer-modes"><button data-minutes="25" data-mode="Focus">Focus · 25 min</button><button
+                            data-minutes="5" data-mode="Short break">Short break · 5 min</button><button
+                            data-minutes="15" data-mode="Long break">Long break · 15 min</button></div>
+                    <p>Completed focus minutes: <strong id="totalFocusMinutes">0</strong></p>
+                </article>
+            </section>
+            <!-- EXPENSES -->
+            <section class="page" id="expenses">
+                <div class="page-intro">
+                    <h2>Student Expense Tracker</h2>
+                    <p>Understand where your monthly budget goes.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <p>Total expenses</p>
+                        <h3 id="expenseTotal">₹0</h3>
+                    </article>
+                    <article class="stat-card">
+                        <p>Transactions</p>
+                        <h3 id="expenseCount">0</h3>
+                    </article>
+                </div>
+                <article class="panel">
+                    <h3>Add expense</h3>
+                    <form id="expenseForm" class="form-grid"><label>Description<input id="expenseName"
+                                required></label><label>Amount (₹)<input id="expenseAmount" type="number" min="1"
+                                required></label><label>Category<select id="expenseCategory">
+                                <option>Food</option>
+                                <option>Travel</option>
+                                <option>Books</option>
+                                <option>Education</option>
+                                <option>Personal</option>
+                                <option>Other</option>
+                            </select></label><label>Date<input id="expenseDate" type="date" required></label><button
+                            class="primary-button">Add expense</button></form>
+                </article>
+                <article class="panel">
+                    <h3>Spending by category</h3><canvas id="expenseChart"></canvas>
+                </article>
+                <article class="panel">
+                    <h3>Transaction history</h3>
+                    <div id="expenseList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- NOTICES -->
+            <section class="page" id="notices">
+                <div class="page-intro">
+                    <h2>Notice Board</h2>
+                    <p>Important campus announcements.</p>
+                </div>
+                <article class="panel"><select id="noticeFilter">
+                        <option value="all">All categories</option>
+                        <option>Academic</option>
+                        <option>Events</option>
+                        <option>General</option>
+                    </select>
+                    <div id="noticeList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- RESOURCES -->
+            <section class="page" id="resources">
+                <div class="page-intro">
+                    <h2>Study Materials</h2>
+                    <p>Find your learning resources.</p>
+                </div>
+                <article class="panel">
+                    <div class="form-grid"><input id="resourceSearch" placeholder="Search resources..."><select
+                            id="resourceSubject">
+                            <option value="all">All subjects</option>
+                            <option>Programming</option>
+                            <option>Mathematics</option>
+                            <option>Electronics</option>
+                        </select></div>
+                    <div id="resourceList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- NOTIFICATIONS -->
+            <section class="page" id="notifications">
+                <div class="page-intro">
+                    <h2>Notification Centre</h2>
+                    <p>Your reminders and campus updates.</p>
+                </div>
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>All notifications</h3><button class="text-button" id="clearNotifications">Clear all</button>
+                    </div>
+                    <div id="notificationList" class="item-list"></div>
+                </article>
+            </section>
+            <!-- PROFILE -->
+            <section class="page" id="profile">
+                <div class="page-intro">
+                    <h2>My Profile</h2>
+                    <p>Manage your student information.</p>
+                </div>
+                <article class="panel">
+                    <form id="profileForm" class="form-grid"><label>Full name<input id="studentName"
+                                required></label><label>Email<input id="studentEmail" type="email"
+                                required></label><label>Course<input id="studentCourse"></label><label>Semester<input
+                                id="studentSemester"></label><button class="primary-button">Save profile</button></form>
+                </article>
+            </section>
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+                <div class="page-intro">
+                    <h2>Settings</h2>
+                    <p>Personalise your Campus Connect experience.</p>
+                </div>
+                <article class="panel settings-list">
+                    <label class="setting-row">Dark mode <input type="checkbox" id="darkMode"></label>
+                    <label class="setting-row">Email notifications <input type="checkbox" id="emailNotifications"
+                            checked></label>
+                    <label class="setting-row">Event notifications <input type="checkbox" id="eventNotifications"
+                            checked></label>
+                    <div class="settings-actions">
+                        <button class="secondary-button" id="exportDataButton">Export all data</button>
+                        <label class="secondary-button" for="importDataInput">Import data</label>
+                        <input id="importDataInput" type="file" accept=".json,application/json" hidden>
+                    </div>
+                    <button class="danger-button" id="resetDataButton">Reset all demo data</button>
+                </article>
+            </section>
+            <footer class="footer">Campus Connect · Built for better campus life <span>Version 2.0</span></footer>
+        </main>
+    </div>
+    <!-- LOGIN DEMO -->
+    <div class="login-page" id="loginPage" hidden>
+        <form id="loginForm" class="login-card">
+            <div class="brand-logo">C</div>
+            <h1>Welcome to Campus Connect</h1>
+            <p>Your student life, organised.</p>
+            <label>Email<input type="email" id="loginEmail" required placeholder="student@example.com"></label>
+            <label>Password<input type="password" id="loginPassword" required placeholder="Demo password"></label>
+            <button class="primary-button">Enter demo portal</button>
+            <small>Demo only. This form does not authenticate users securely.</small>
+        </form>
+    </div>
+    <div id="messageBox" class="message-box" role="status"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
